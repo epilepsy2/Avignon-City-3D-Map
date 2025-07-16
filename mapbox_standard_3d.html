@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Mapbox Standard 3D Map - Avignon</title>
+  <meta name="viewport" content="initial-scale=1,maximum-scale=1,user-scalable=no" />
+  <script src="https://api.mapbox.com/mapbox-gl-js/v3.1.1/mapbox-gl.js"></script>
+  <link href="https://api.mapbox.com/mapbox-gl-js/v3.1.1/mapbox-gl.css" rel="stylesheet" />
+  <style>
+    body, html {
+      margin: 0; padding: 0; height: 100%; width: 100%;
+    }
+    #map {
+      position: absolute; top: 0; bottom: 0; width: 100%;
+    }
+  </style>
+</head>
+<body>
+  <div id="map"></div>
+<script>
+  mapboxgl.accessToken = 'pk.eyJ1IjoiYXJ5YW50MjUyOSIsImEiOiJjbWQ1bm44OWgwMGw5MmtzY2tqcnA5ZXBqIn0.2HSozzCYOixM9-hjUD-_tQ';
+
+  const bounds = [
+    [4.75, 43.90],  // Wider city bounds
+    [4.90, 43.98]
+  ];
+
+  const map = new mapboxgl.Map({
+    container: 'map',
+    style: 'mapbox://styles/mapbox/standard',
+    center: [4.805, 43.949],     // Default viewpoint in Avignon center
+    zoom: 18.5,                  // Start at nearly ground level
+    pitch: 75,                   // Tilt camera to feel immersive
+    bearing: 0,                  // Facing North
+    antialias: true,
+    maxBounds: bounds,
+    minZoom: 13,                 // Let user zoom out to see full city
+    maxZoom: 20                  // Max possible zoom-in for "on the road" feeling
+  });
+
+  map.addControl(new mapboxgl.NavigationControl());
+</script>
+
+
+</body>
+</html>
